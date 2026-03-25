@@ -47,8 +47,8 @@ In addition to the core requirements, the following enhancements have been imple
 ## Other Relevant Details
 
 ### UI/UX Design
-- **Rounded Aesthetic**: The component features a modern, rounded design (`rounded-3xl` and `rounded-full`) for the panel, input field, and buttons.
-- **Positioning**: The picker opens **above** the input field to prevent layout shifts or covered content, common in chat applications.
+- **Rounded Aesthetic**: The component features a modern, rounded design for the panel, input field, and buttons.
+- **Positioning**: The picker opens **above** the input field to prevent layout shifts or covered content.
 - **Interaction**: The picker is toggled via click to ensure intent, and closes automatically when clicking outside or selecting an emoji.
 
 ### Project Structure
