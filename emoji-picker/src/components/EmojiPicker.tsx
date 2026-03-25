@@ -91,7 +91,7 @@ export const EmojiPicker: React.FC<EmojiPickerProps> = ({ onEmojiSelect, onClose
 
   return (
     <div 
-      className="bg-white border rounded-lg shadow-xl w-80 h-96 flex flex-col overflow-hidden"
+      className="bg-white border rounded-3xl shadow-xl w-80 h-96 flex flex-col overflow-hidden"
       // Attach key handler to container but ensure elements inside can bubble up
       onKeyDown={handleKeyDown}
     >
@@ -100,7 +100,7 @@ export const EmojiPicker: React.FC<EmojiPickerProps> = ({ onEmojiSelect, onClose
           ref={searchInputRef}
           type="text"
           placeholder="Search emojis..."
-          className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+          className="w-full px-3 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
@@ -135,9 +135,9 @@ export const EmojiPicker: React.FC<EmojiPickerProps> = ({ onEmojiSelect, onClose
                         onClick={() => onEmojiSelect(emoji)}
                         onMouseEnter={() => setFocusedIndex(globalIndex)}
                         className={`
-                          text-2xl p-2 rounded transition-all duration-100
+                          text-2xl p-2 rounded-full transition-all duration-100
                           ${isFocused 
-                            ? 'bg-blue-100 ring-2 ring-blue-400 scale-110 z-10 shadow-sm' 
+                            ? 'bg-blue-100 scale-110 z-10 shadow-sm' 
                             : 'hover:bg-gray-100 hover:scale-105 active:scale-95'}
                         `}
                         title={emoji.name}
