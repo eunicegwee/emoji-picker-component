@@ -1,0 +1,54 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { EmojiPicker } from './EmojiPicker';
+import { Emoji } from '../types';
+
+export const TextInput: React.FC = () => {
+  const [text, setText] = useState('');
+  const [showPicker, setShowPicker] = useState(false);
+  const pickerRef = useRef<HTMLDivElement>(null);
+
+  const handleEmojiSelect = (emoji: Emoji) => {
+    setText((prev) => prev + emoji.char);
+    setShowPicker(false);
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (pickerRef.current && !pickerRef.current.contains(event.target as Node)) {
+        setShowPicker(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
+  return (
+    <div className="w-full max-w-md mx-auto p-4 relative">
+      <div className="flex gap-2">
+        <input
+          type="text"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="Type a message..."
+          className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        <button
+          onClick={() => setShowPicker(!showPicker)}
+          className="px-4 py-2 text-2xl bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors border"
+          aria-label="Toggle emoji picker"
+        >
+          😀
+        </button>
+      </div>
+
+      {showPicker && (
+        <div className="absolute right-4 top-16 z-50" ref={pickerRef}>
+          <EmojiPicker onEmojiSelect={handleEmojiSelect} />
+        </div>
+      )}
+    </div>
+  );
+};
