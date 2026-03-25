@@ -5,15 +5,15 @@ import type { Emoji, Category } from '../types';
 interface EmojiPickerProps {
   onEmojiSelect: (emoji: Emoji) => void;
   onClose: () => void;
+  style?: React.CSSProperties;
 }
 
-export const EmojiPicker: React.FC<EmojiPickerProps> = ({ onEmojiSelect, onClose }) => {
+export const EmojiPicker: React.FC<EmojiPickerProps> = ({ onEmojiSelect, onClose, style }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [focusedIndex, setFocusedIndex] = useState(0);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const emojiButtonsRef = useRef<(HTMLButtonElement | null)[]>([]);
 
-  // Focus input on mount so typing works immediately
   useEffect(() => {
     searchInputRef.current?.focus();
   }, []);
@@ -73,9 +73,7 @@ export const EmojiPicker: React.FC<EmojiPickerProps> = ({ onEmojiSelect, onClose
     }
   };
 
-  // Scroll active emoji into view
   useEffect(() => {
-    // Only scroll if we have buttons rendered
     if (emojiButtonsRef.current[focusedIndex]) {
       emojiButtonsRef.current[focusedIndex]?.scrollIntoView({
         block: 'nearest',
@@ -84,15 +82,14 @@ export const EmojiPicker: React.FC<EmojiPickerProps> = ({ onEmojiSelect, onClose
     }
   }, [focusedIndex]);
 
-  // Reset focus index when search term changes
   useEffect(() => {
     setFocusedIndex(0);
   }, [searchTerm]);
 
   return (
     <div 
-      className="bg-white border rounded-3xl shadow-xl w-80 h-96 flex flex-col overflow-hidden"
-      // Attach key handler to container but ensure elements inside can bubble up
+      className="bg-white border rounded-3xl shadow-xl w-80 max-w-[calc(100vw-2rem)] flex flex-col overflow-hidden"
+      style={{ height: '24rem', ...style }}
       onKeyDown={handleKeyDown}
     >
       <div className="p-3 border-b bg-gray-50 flex items-center justify-between">
@@ -123,14 +120,12 @@ export const EmojiPicker: React.FC<EmojiPickerProps> = ({ onEmojiSelect, onClose
                 </h3>
                 <div className="grid grid-cols-6 gap-1">
                   {categoryEmojis.map((emoji) => {
-                    // Calculate global index for keyboard navigation
                     const globalIndex = filteredEmojis.indexOf(emoji);
                     const isFocused = globalIndex === focusedIndex;
 
                     return (
                       <button
                         key={emoji.id}
-                        // Store ref with index matching navigation logic
                         ref={(el) => { emojiButtonsRef.current[globalIndex] = el; }}
                         onClick={() => onEmojiSelect(emoji)}
                         onMouseEnter={() => setFocusedIndex(globalIndex)}
