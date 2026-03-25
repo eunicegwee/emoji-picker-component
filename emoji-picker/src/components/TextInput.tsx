@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { EmojiPicker } from './EmojiPicker';
-import { Emoji } from '../types';
+import type { Emoji } from '../types';
 
 export const TextInput: React.FC = () => {
   const [text, setText] = useState('');
@@ -46,7 +46,10 @@ export const TextInput: React.FC = () => {
 
       {showPicker && (
         <div className="absolute right-4 top-16 z-50" ref={pickerRef}>
-          <EmojiPicker onEmojiSelect={handleEmojiSelect} />
+          <EmojiPicker 
+            onEmojiSelect={handleEmojiSelect} 
+            onClose={() => setShowPicker(false)}
+          />
         </div>
       )}
     </div>

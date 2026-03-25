@@ -1,4 +1,4 @@
-import { Emoji } from '../types';
+import type { Emoji } from '../types';
 
 export const EMOJIS: Emoji[] = [
   // Smileys
